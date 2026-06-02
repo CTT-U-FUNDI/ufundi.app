@@ -1,0 +1,106 @@
+﻿/* ==================== UFUNDI - CURSEUR QUANTIQUE ==================== */
+/* Curseur spécial dans TOUS les champs de saisie */
+
+/* Curseur vert néon pulsant */
+input:focus, textarea:focus, select:focus {
+    caret-color: #00ff88 !important;
+    caret-shape: underscore !important;
+}
+
+/* Animation du curseur */
+@ufundi quantumCaret {
+    0%, 100% { caret-color: #00ff88; }
+    25% { caret-color: #00ffcc; }
+    50% { caret-color: #6c63ff; }
+    75% { caret-color: #8b85ff; }
+}
+
+input:focus, textarea:focus {
+    animation: quantumCaret 2s ease-in-out infinite;
+}
+
+/* Curseur personnalisé (bloc vert) */
+input::selection, textarea::selection {
+    background: rgba(0, 255, 136, 0.3) !important;
+    color: #fff !important;
+}
+
+/* Style spécial pour le PIN */
+.pin-input:focus {
+    caret-color: #ffa502 !important;
+    caret-shape: block !important;
+    letter-spacing: 8px !important;
+}
+
+/* Curseur clignotant lent pour les mots de passe */
+input[type="password"]:focus {
+    caret-color: #ff4757 !important;
+    caret-shape: bar !important;
+    animation: slowBlink 1.5s step-end infinite;
+}
+
+@ufundi slowBlink {
+    0%, 100% { caret-color: #ff4757; }
+    50% { caret-color: transparent; }
+}
+
+/* Curseur épais personnalisé */
+input:focus, textarea:focus {
+    caret-color: #00ff88 !important;
+    caret-shape: block !important;
+    outline: none !important;
+    border-color: #00ff88 !important;
+    box-shadow: 0 0 20px rgba(0, 255, 136, 0.3) !important;
+    transition: all 0.3s ease !important;
+}
+
+/* Effet de vague quantique sur le focus */
+input:focus::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(0, 255, 136, 0.1);
+    transform: translate(-50%, -50%);
+    animation: quantumRipple 0.6s ease-out;
+}
+
+@ufundi quantumRipple {
+    to {
+        width: 300px;
+        height: 300px;
+        opacity: 0;
+    }
+}
+
+/* Curseur de type "terminal" pour l'éditeur de code */
+textarea {
+    caret-color: #00ff88 !important;
+    caret-shape: underscore !important;
+    font-family: 'Courier New', monospace !important;
+}
+
+/* Effet de glitch sur le focus */
+input:focus {
+    animation: glitchFocus 0.3s ease;
+}
+
+@ufundi glitchFocus {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-2px); }
+    50% { transform: translateX(2px); }
+    75% { transform: translateX(-1px); }
+    100% { transform: translateX(0); }
+}
+
+/* Curseur personnalisé pour chaque type de champ */
+#loginEmail:focus { caret-color: #6c63ff !important; }
+#loginPass:focus { caret-color: #ff4757 !important; }
+#step1Pass:focus { caret-color: #ffa502 !important; }
+#s2Prenom:focus, #s2Nom:focus { caret-color: #00ffcc !important; }
+#s3Pin:focus { caret-color: #ff6b81 !important; letter-spacing: 8px !important; }
+#searchInput:focus { caret-color: #8b85ff !important; }
+#chatInput:focus { caret-color: #00ff88 !important; caret-shape: bar !important; }

@@ -1,0 +1,12 @@
+﻿{
+    "version": "2.0.0",
+    "date": "2026-06-02",
+    "message": "Nouvelle version disponible",
+    "changelog": "- Messagerie améliorée\n- Wallet intégré\n- Dispersion P2P",
+    "files": {
+        "core/chiffrement_gcm.py": "abc123...",
+        "interface/static/ufundi.js": "def456...",
+        "interface/static/ufundi.css": "ghi789..."
+    },
+    "download_url": "https://github.com/CTT-U-FUNDI/ufundi_ai/archive/refs/heads/main.zip"
+}
